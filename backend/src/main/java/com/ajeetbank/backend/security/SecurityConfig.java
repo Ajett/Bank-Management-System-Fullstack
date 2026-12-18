@@ -77,6 +77,7 @@ public class SecurityConfig {
         config.setAllowedOrigins(
                 Arrays.stream(allowedOrigins.split(","))
                         .map(String::trim)
+                        .map(s -> s.endsWith("/") ? s.substring(0, s.length() - 1) : s)
                         .filter(s -> !s.isEmpty())
                         .toList()
         );
