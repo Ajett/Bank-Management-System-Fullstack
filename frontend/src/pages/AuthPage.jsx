@@ -25,6 +25,36 @@ export default function AuthPage({ initialMode = 'login' }) {
   }, [user, navigate]);
 
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
+
+  const demoAccounts = [
+    { label: 'Rahul (Customer)', role: 'PIN: 1234', username: 'rahul@ajeetbank.com', password: 'Rahul@123', badge: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' },
+    { label: 'Priya (Customer)', role: 'PIN: 4321', username: 'priya@ajeetbank.com', password: 'Priya@123', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' },
+    { label: 'Bank Admin', role: 'Manager', username: 'admin@ajeetbank.com', password: 'Admin@123', badge: 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100' },
+  ];
+
+  const performLogin = async (username, password, fallbackMsg) => {
+    setError('');
+    setLoading(true);
+    try {
+      await login(username, password);
+      navigate('/');
+    } catch (err) {
+      setError(err.response?.data?.message || fallbackMsg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = (account) => {
+    if (loading) return;
+    setLoginForm({ username: account.username, password: account.password });
+    performLogin(account.username, account.password, 'Demo login failed. Make sure the backend server is running.');
+  };
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    performLogin(loginForm.username, loginForm.password, 'Invalid email or password. Please try again.');
+  };
   const [regForm, setRegForm] = useState({
     name: '',
     fatherName: '',
@@ -42,20 +72,6 @@ export default function AuthPage({ initialMode = 'login' }) {
     branchName: 'New Delhi Main Branch',
     initialDeposit: '5000',
   });
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
-    try {
-      await login(loginForm.username, loginForm.password);
-      navigate('/');
-    } catch (err) {
-      setError(err.response?.data?.message || 'Invalid email or password. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -202,6 +218,27 @@ export default function AuthPage({ initialMode = 'login' }) {
               >
                 {loading ? 'Signing in...' : 'Sign In to NetBanking'}
               </button>
+
+              <div className="pt-3 border-t border-slate-200">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                  Instant 1-Click Demo Login
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {demoAccounts.map((acc) => (
+                    <button
+                      key={acc.username}
+                      type="button"
+                      disabled={loading}
+                      onClick={() => handleDemoLogin(acc)}
+                      className={`px-3 py-2 rounded-xl border text-left transition disabled:opacity-60 ${acc.badge}`}
+                    >
+                      <span className="block text-xs font-bold leading-tight">{acc.label}</span>
+                      <span className="block text-[10px] opacity-80 mt-0.5">{acc.role}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <p className="text-center text-xs text-slate-500 pt-2">
                 New to Ajeet Bank?{' '}
                 <button
