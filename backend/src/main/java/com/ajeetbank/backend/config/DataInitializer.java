@@ -38,7 +38,7 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        // Backfill UPI IDs for any pre-existing accounts in Student_db
+        // Backfill UPI IDs for any pre-existing accounts in ajeet_bank
         List<Account> existingAccounts = accountRepository.findAll();
         for (Account acc : existingAccounts) {
             if (acc.getUpiId() == null || acc.getUpiId().isBlank()) {

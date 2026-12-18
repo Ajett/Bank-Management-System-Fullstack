@@ -4,7 +4,7 @@ services:
     container_name: ajeetbank-mysql
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: ${DB_NAME:-Student_db}
+      MYSQL_DATABASE: ${DB_NAME:-ajeet_bank}
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root123}
     ports:
       - "127.0.0.1:3306:3306"
@@ -26,7 +26,7 @@ services:
         condition: service_healthy
     environment:
       PORT: 8081
-      DB_URL: jdbc:mysql://mysql:3306/${DB_NAME:-Student_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+      DB_URL: jdbc:mysql://mysql:3306/${DB_NAME:-ajeet_bank}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
       DB_USERNAME: root
       DB_PASSWORD: ${DB_PASSWORD:-root123}
       JWT_SECRET: ${JWT_SECRET:-QmplZXRCYW5rU3VwZXJTZWNyZXRLZXlGb3JKV1RUb2tlbkdlbmVyYXRpb24yMDI2SW5kdXN0cnlMZXZlbA==}

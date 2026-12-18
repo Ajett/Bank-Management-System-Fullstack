@@ -14,7 +14,7 @@
     <artifactId>bank-management-backend</artifactId>
     <version>1.0.0</version>
     <name>Ajeet Bank Fullstack Backend</name>
-    <description>Industry-level Bank Management System with Spring Boot, JPA/Hibernate, MySQL (Student_db), JWT Security, and AI Chatbot</description>
+    <description>Industry-level Bank Management System with Spring Boot, JPA/Hibernate, MySQL (ajeet_bank), JWT Security, and AI Chatbot</description>
 
     <properties>
         <java.version>21</java.version>

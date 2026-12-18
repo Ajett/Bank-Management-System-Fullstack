@@ -16,7 +16,7 @@ public class HealthController {
         return Map.of(
                 "status", "UP",
                 "service", "Ajeet Bank Fullstack API",
-                "database", "Student_db",
+                "database", "ajeet_bank",
                 "timestamp", LocalDateTime.now().toString()
         );
     }

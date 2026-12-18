@@ -1,6 +1,6 @@
 # Ajeet Bank — Full-Stack Digital Core Banking & AI Assistant
 
-An industry-level full-stack **Bank Management System** evolved from a console Java/JDBC application into a modern enterprise digital banking platform featuring **Spring Boot 3.4**, **Spring Data JPA / Hibernate**, **MySQL (`Student_db`)**, **Spring Security (JWT + BCrypt)**, **ReactJS**, **Tailwind CSS**, **Dark Mode**, **UPI & QR Payments**, **Fraud Alerts**, and an **AI Banking Assistant**.
+An industry-level full-stack **Bank Management System** evolved from a console Java/JDBC application into a modern enterprise digital banking platform featuring **Spring Boot 3.4**, **Spring Data JPA / Hibernate**, **MySQL (`ajeet_bank`)**, **Spring Security (JWT + BCrypt)**, **ReactJS**, **Tailwind CSS**, **Dark Mode**, **UPI & QR Payments**, **Fraud Alerts**, and an **AI Banking Assistant**.
 
 ---
 
@@ -10,7 +10,7 @@ An industry-level full-stack **Bank Management System** evolved from a console J
 - **Java 21** (Maven Wrapper `./mvnw.cmd`, Maven 3.9.9)
 - **Spring Boot 3.4.5** (`spring-boot-starter-web`, `data-jpa`, `security`, `validation`, `@EnableScheduling`)
 - **Hibernate / Spring Data JPA** with Pessimistic Row Locking (`@Lock(LockModeType.PESSIMISTIC_WRITE)`)
-- **MySQL 8.0** (`mysql-connector-j`) using `Student_db`
+- **MySQL 8.0** (`mysql-connector-j`) using `ajeet_bank`
 - **JWT Authentication (`jjwt` 0.12.6)** + **BCrypt** password & 4-digit PIN hashing
 - **Project Lombok 1.18.38** (`@Getter`, `@Setter`, `@Builder`, `@RequiredArgsConstructor`, `@Slf4j`)
 - **OpenPDF 2.0.3** for downloadable PDF Account Statements
@@ -63,7 +63,7 @@ An industry-level full-stack **Bank Management System** evolved from a console J
 - **Customers & KYC**, **Bank Accounts** (Open, Freeze/Unfreeze, Close, Unlock PIN), **Loan Approvals** (Approve & auto-disburse / Reject), **Fraud Alerts** desk, **Support Desk**, **Bank-Wide Ledger**, and **Compliance Audit Logs**.
 
 ### 5. AI Banking Assistant (`AiChatbotWidget`)
-- Supports **English & Hinglish** queries with live `Student_db` context:
+- Supports **English & Hinglish** queries with live `ajeet_bank` context:
   - Live account balances, UPI IDs, and **exact remaining daily transfer limits**
   - **Spending insights** (total inflows vs. outflows & top categories)
   - Recent transactions, loan status, FD/RD status, cards, and support tickets
@@ -82,7 +82,7 @@ bank-management-fullstack/
 │   │   ├── config/         # DataInitializer (idempotent sample seeding & UPI backfill)
 │   │   ├── controller/     # AuthController, BankingController, AdminController, ChatbotController, HealthController
 │   │   ├── dto/            # Request/Response Java records with Jakarta Validation
-│   │   ├── entity/         # 15 JPA entities mapped to MySQL Student_db
+│   │   ├── entity/         # 15 JPA entities mapped to MySQL ajeet_bank
 │   │   ├── enums/          # Role, KycStatus, AccountType, AccountStatus, TransactionType, LoanType, LoanStatus, FdStatus, CardStatus
 │   │   ├── exception/      # Custom exceptions & GlobalExceptionHandler
 │   │   ├── repository/     # Spring Data JPA repositories & pessimistic locks
@@ -112,7 +112,7 @@ bank-management-fullstack/
 
 ### Option A: Run Locally (Windows PowerShell)
 
-1. **Configure MySQL (`Student_db`):**
+1. **Configure MySQL (`ajeet_bank`):**
    Create `backend/src/main/resources/application-local.properties` *(gitignored)* with your MySQL credentials:
    ```properties
    spring.datasource.username=root
@@ -149,7 +149,7 @@ docker compose up -d --build
 ```
 - Frontend (Nginx): `http://localhost` (or `http://YOUR_VPS_IP`)
 - Backend API (proxied via `/api`): `http://localhost/api/health` (host port `127.0.0.1:8081`)
-- MySQL 8.0 (`Student_db`): bound internally & to `127.0.0.1:3306` for security
+- MySQL 8.0 (`ajeet_bank`): bound internally & to `127.0.0.1:3306` for security
 
 ---
 

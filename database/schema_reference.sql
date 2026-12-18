@@ -1,7 +1,7 @@
--- Reference SQL Schema for Ajeet Bank Fullstack (Auto-managed by Hibernate in Student_db)
+-- Reference SQL Schema for Ajeet Bank Fullstack (Auto-managed by Hibernate in ajeet_bank)
 -- Ensure database exists:
-CREATE DATABASE IF NOT EXISTS Student_db;
-USE Student_db;
+CREATE DATABASE IF NOT EXISTS ajeet_bank;
+USE ajeet_bank;
 
 -- Hibernate (spring.jpa.hibernate.ddl-auto=update) automatically creates and updates these 15 tables:
 --  1. customers           (customer_id, name, father_name, dob, email, phone, address, aadhaar_no, pan_no, nominee_name, nominee_relation, kyc_status, created_at)
