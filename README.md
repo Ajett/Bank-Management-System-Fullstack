@@ -124,8 +124,8 @@ bank-management-fullstack/
    ```powershell
    .\start-backend.ps1 -DbUsername root -DbPassword "YOUR_MYSQL_PASSWORD"
    ```
-   - API Base: `http://localhost:8080`
-   - Swagger UI: `http://localhost:8080/swagger-ui.html`
+   - API Base: `http://localhost:8081`
+   - Swagger UI: `http://localhost:8081/swagger-ui.html`
 
 3. **Start the React + Tailwind Frontend:**
    ```powershell
@@ -148,7 +148,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 - Frontend (Nginx): `http://localhost` (or `http://YOUR_VPS_IP`)
-- Backend API (proxied via `/api`): `http://localhost/api/health` (host port `127.0.0.1:8080`)
+- Backend API (proxied via `/api`): `http://localhost/api/health` (host port `127.0.0.1:8081`)
 - MySQL 8.0 (`Student_db`): bound internally & to `127.0.0.1:3306` for security
 
 ---
